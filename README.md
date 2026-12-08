@@ -24,7 +24,7 @@ The app runs on Android-based smart glasses (Vuzix LX1). A question goes to Clau
 | "send to slack" | Posts the message to the crew's Slack channel |
 | "send to claude" / "ask claude" | Asks the assistant the message, answer shown and read aloud |
 | "ask question" | Records a question and asks it right away |
-| "go home" / "leave app" / "close app" | Goes to the home screen (keeps listening) |
+| "go home" / "leave app" | Goes to the home screen (keeps listening) |
 | "open app" / "open glasses" | Brings the app back |
 | "cancel" | Stops the answer being read aloud |
 
@@ -34,6 +34,8 @@ Listening runs in a background service, so commands work after leaving the app. 
 
 Debug builds can fake speech for testing without a mic:
 `adb shell am broadcast -a com.example.vuzixem.SAY --es text "send to slack"`
+
+**Noise test:** `python tools/noise_test.py` runs the app's real speech model and command list against several voices mixed with job-site style noise (drill, saw, hammer, generator, white) at several loudness levels, and writes `tools/noise_report.md`: accuracy, wrong-command misfires, and ordinary site talk that set off a command. Method from Li et al. 2022 (occupational noise vs voice recognition). Rerun it after changing any command phrase.
 
 ## Built with
 

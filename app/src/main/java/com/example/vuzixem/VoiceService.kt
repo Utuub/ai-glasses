@@ -341,7 +341,8 @@ class VoiceService : Service(), RecognitionListener {
             "ask question" to Cmd.ASK_QUESTION,
             "go home" to Cmd.GO_HOME,
             "leave app" to Cmd.GO_HOME,
-            "close app" to Cmd.GO_HOME,
+            // No "close app": it's one sound away from "open app" with the opposite meaning, and
+            // "close" is everyday site talk (Li et al. 2022: keep commands acoustically distinct).
             "open app" to Cmd.OPEN_APP,
             "open glasses" to Cmd.OPEN_APP,
             "cancel" to Cmd.CANCEL,

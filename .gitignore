@@ -19,3 +19,6 @@ local.properties
 
 # Vosk model, downloaded by the build
 /app/src/main/assets/model-en-us/
+
+# Noise test TTS cache
+/tools/.noise_cache/
